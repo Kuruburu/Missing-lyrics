@@ -6,7 +6,9 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "db:seed": "prisma db seed",
+    "db:reset": "prisma migrate reset"
   },
   "dependencies": {
     "@auth/prisma-adapter": "^2.11.3",
@@ -15,6 +17,7 @@
     "@tanstack/react-query": "^5.101.4",
     "axios": "^1.18.1",
     "formik": "^2.4.9",
+    "genius-lyrics-api": "^3.2.1",
     "i18next": "^26.3.6",
     "i18next-browser-languagedetector": "^8.2.1",
     "next": "16.2.11",
