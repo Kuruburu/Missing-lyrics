@@ -1,0 +1,18 @@
+{
+  "app": {
+    "title": "Auth.js + Prisma"
+  },
+  "auth": {
+    "signInWith": "Zaloguj się przez {{provider}}",
+    "signOut": "Wyloguj się",
+    "signedInAs": "Zalogowano jako:"
+  },
+  "home": {
+    "prismaData": "Dane pobrane z bazy przez Prismę:"
+  },
+  "language": {
+    "label": "Język",
+    "en": "angielski",
+    "pl": "polski"
+  }
+}

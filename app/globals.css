@@ -1,0 +1,104 @@
+@import "tailwindcss";
+
+:root {
+  --background: #ffffff;
+  --foreground: #171717;
+}
+
+@theme {
+  --color-primary: #4deb8f;
+  --color-secondary: #e7eb71;
+  --color-accent: #10b981;
+
+  /* Ink — dark, slightly green-tinted. Tuned for contrast on the
+     primary -> secondary gradient (~9.8:1 on primary, ~13:1 on secondary). */
+  --color-ink: #11291c;
+  --color-ink-muted: #3a5344;
+
+  --font-display: var(--font-fredoka), ui-rounded, "Trebuchet MS", system-ui,
+    sans-serif;
+  --font-sans: var(--font-nunito), ui-sans-serif, system-ui, sans-serif;
+  --font-lyrics: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: #0a0a0a;
+    --foreground: #ededed;
+  }
+}
+
+/* ---------------------------------------------------------------------------
+   Typography utilities
+   One class = family + size + weight + leading + color. Use them on their own:
+     <h1 className="text-title">      playful, outlined, sits on the gradient
+     <h2 className="text-subtitle">   playful, dark ink
+     <span className="text-label">    playful at body size (buttons, form labels)
+     <p className="text-lyrics">      large + very readable, genius.com-ish
+     <p className="text-default">     regular body copy
+     <p className="text-description"> smaller + dimmer secondary copy
+   ------------------------------------------------------------------------ */
+
+@utility text-title {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(2.25rem, 6vw, 3.5rem);
+  line-height: 1.05;
+  letter-spacing: -0.01em;
+  color: #ffffff;
+  -webkit-text-stroke: 0.085em var(--color-ink);
+  paint-order: stroke fill;
+  text-shadow: 0 0.055em 0 var(--color-ink);
+  text-wrap: balance;
+}
+
+@utility text-subtitle {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: clamp(1.25rem, 3vw, 1.75rem);
+  line-height: 1.2;
+  letter-spacing: -0.005em;
+  color: var(--color-ink);
+  text-wrap: balance;
+}
+
+@utility text-label {
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: 1rem;
+  line-height: 1.4;
+  letter-spacing: 0.01em;
+  color: var(--color-ink);
+}
+
+@utility text-lyrics {
+  font-family: var(--font-lyrics);
+  font-weight: 400;
+  font-size: 1.25rem;
+  line-height: 1.65;
+  letter-spacing: 0.005em;
+  color: var(--color-ink);
+  text-wrap: pretty;
+}
+
+@utility text-default {
+  font-family: var(--font-sans);
+  font-weight: 400;
+  font-size: 1rem;
+  line-height: 1.6;
+  color: var(--color-ink);
+}
+
+@utility text-description {
+  font-family: var(--font-sans);
+  font-weight: 400;
+  font-size: 0.875rem;
+  line-height: 1.55;
+  color: var(--color-ink-muted);
+}

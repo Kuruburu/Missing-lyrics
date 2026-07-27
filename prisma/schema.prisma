@@ -1,0 +1,206 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+// Get a free hosted Postgres database in seconds: `npx create-db`
+
+generator client {
+  provider = "prisma-client"
+  output   = "../app/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model Account {
+  id                String  @id @default(cuid())
+  userId            String  @map("user_id")
+  type              String
+  provider          String
+  providerAccountId String  @map("provider_account_id")
+  refresh_token     String? @db.Text
+  access_token      String? @db.Text
+  expires_at        Int?
+  token_type        String?
+  scope             String?
+  id_token          String? @db.Text
+  session_state     String?
+  user              User    @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([provider, providerAccountId])
+  @@map("accounts")
+}
+
+model Session {
+  id           String   @id @default(cuid())
+  sessionToken String   @unique @map("session_token")
+  userId       String   @map("user_id")
+  expires      DateTime
+  user         User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@map("sessions")
+}
+
+model User {
+  id            String    @id @default(cuid())
+  name          String?
+  email         String?   @unique
+  emailVerified DateTime? @map("email_verified")
+  image         String?
+
+  accounts Account[]
+  sessions Session[]
+
+  // Missing Lyrics relations
+  songsCreated   Song[]   @relation("SongCreator")
+  bundlesCreated Bundle[] @relation("BundleCreator")
+  // playThroughs   PlayThrough[]
+
+  @@map("users")
+}
+
+model VerificationToken {
+  identifier String
+  token      String
+  expires    DateTime
+
+  @@unique([identifier, token])
+  @@map("verification_tokens")
+}
+
+// A song pulled from Genius, with lyrics stored as text containing
+// numbered placeholders (e.g. "I'm feeling {{1}} tonight, {{2}} in the light")
+// The Blank rows below hold the real answer for each placeholder index,
+// so the same Song can be re-used across multiple bundles with the
+// same blanks, or re-rolled with a different blank selection later.
+model Song {
+  id           String  @id @default(cuid())
+  geniusId     Int?    @unique @map("genius_id")
+  title        String
+  artist       String
+  thumbnailUrl String? @map("thumbnail_url")
+  geniusUrl    String? @map("genius_url")
+
+  // Full lyrics with {{n}} placeholders where words were removed
+  lyrics String @db.Text
+
+  createdById String @map("created_by_id")
+  createdBy   User   @relation("SongCreator", fields: [createdById], references: [id])
+
+  blanks      Blank[]
+  bundleSongs BundleSong[]
+
+  createdAt DateTime @default(now()) @map("created_at")
+  updatedAt DateTime @updatedAt @map("updated_at")
+
+  @@map("songs")
+}
+
+// One removed word/phrase within a Song's lyrics.
+// `index` matches the {{index}} placeholder in Song.lyrics.
+model Blank {
+  id     String @id @default(cuid())
+  songId String @map("song_id")
+  song   Song   @relation(fields: [songId], references: [id], onDelete: Cascade)
+
+  index   Int // matches {{index}} in Song.lyrics
+  answer  String // correct word/phrase, e.g. "midnight"
+  section String? // optional label, e.g. "Chorus", "Verse 2"
+
+  // guesses Guess[]
+
+  @@unique([songId, index])
+  @@map("blanks")
+}
+
+// A published collection of up to 10 songs that players can choose to play.
+model Bundle {
+  id          String  @id @default(cuid())
+  name        String
+  description String?
+  isPublished Boolean @default(false) @map("is_published")
+
+  createdById String @map("created_by_id")
+  createdBy   User   @relation("BundleCreator", fields: [createdById], references: [id])
+
+  songs BundleSong[]
+  // playThroughs PlayThrough[]
+
+  createdAt DateTime @default(now()) @map("created_at")
+  updatedAt DateTime @updatedAt @map("updated_at")
+
+  @@map("bundles")
+}
+
+// Join table: which songs belong to a bundle, and in what order.
+// Enforce the "up to 10 songs" rule in application logic (e.g. a
+// check in your create/update bundle service before writing here).
+model BundleSong {
+  id       String @id @default(cuid())
+  bundleId String @map("bundle_id")
+  bundle   Bundle @relation(fields: [bundleId], references: [id], onDelete: Cascade)
+  songId   String @map("song_id")
+  song     Song   @relation(fields: [songId], references: [id], onDelete: Cascade)
+
+  order Int // 1-based position within the bundle
+
+  @@unique([bundleId, songId])
+  @@unique([bundleId, order])
+  @@map("bundle_songs")
+}
+
+enum PlayStatus {
+  IN_PROGRESS
+  COMPLETED
+  ABANDONED
+}
+
+// One user's attempt at a bundle. Holds the chosen play options and
+// aggregate results; per-blank answers live in Guess.
+// model PlayThrough {
+//   id     String @id @default(cuid())
+//   userId String @map("user_id")
+//   user   User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+//
+//   bundleId String @map("bundle_id")
+//   bundle   Bundle @relation(fields: [bundleId], references: [id], onDelete: Cascade)
+//
+//   status PlayStatus @default(IN_PROGRESS)
+//
+//   // Chosen options for this attempt
+//   hintsAllowed  Boolean @default(true) @map("hints_allowed")
+//   caseSensitive Boolean @default(false) @map("case_sensitive")
+//   timeLimitSec  Int?    @map("time_limit_sec") // null = untimed
+//   options       Json? // free-form slot for extra/future options
+//
+//   totalBlanks  Int @map("total_blanks")
+//   correctCount Int @default(0) @map("correct_count")
+//   hintsUsed    Int @default(0) @map("hints_used")
+//   score        Int @default(0)
+//
+//   startedAt   DateTime  @default(now()) @map("started_at")
+//   completedAt DateTime? @map("completed_at")
+//
+//   guesses Guess[]
+//
+//   @@map("play_throughs")
+// }
+//
+// // A single guess for a single blank within a play-through.
+// // attemptNumber lets you allow retries on the same blank if you want that.
+// model Guess {
+//   id            String      @id @default(cuid())
+//   playThroughId String      @map("play_through_id")
+//   playThrough   PlayThrough @relation(fields: [playThroughId], references: [id], onDelete: Cascade)
+//   blankId       String      @map("blank_id")
+//   blank         Blank       @relation(fields: [blankId], references: [id], onDelete: Cascade)
+//
+//   value         String
+//   isCorrect     Boolean  @map("is_correct")
+//   usedHint      Boolean  @default(false) @map("used_hint")
+//   attemptNumber Int      @default(1) @map("attempt_number")
+//   createdAt     DateTime @default(now()) @map("created_at")
+//
+//   @@unique([playThroughId, blankId, attemptNumber])
+//   @@map("guesses")
+// }
