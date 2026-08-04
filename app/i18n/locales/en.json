@@ -1,14 +1,56 @@
 {
   "app": {
-    "title": "Auth.js + Prisma"
+    "title": "Missing Lyrics"
   },
   "auth": {
+    "signIn": "Sign in",
     "signInWith": "Sign In with {{provider}}",
     "signOut": "Sign Out",
     "signedInAs": "Signed in as:"
   },
   "home": {
-    "prismaData": "Data fetched from DB with Prisma:"
+    "startPlaying": "Start playing",
+    "browseAndCreate": "Browse & create"
+  },
+  "about": {
+    "title": "What is this?",
+    "lead": "Missing Lyrics is a guessing game about the songs you already know by heart.",
+    "body": "We take a track, punch holes in its lyrics and hand you what is left. Your job is to fill the gaps back in — line by line, word by word — before the song runs out. The closer you get, the more points you keep.",
+    "closing": "Play through a ready-made bundle, or cut up a favourite song yourself and see how your friends do with it."
+  },
+  "library": {
+    "play": "Play",
+    "switchLabel": "Show bundles or songs",
+    "songCount": "Songs: {{count}}",
+    "bundles": {
+      "tab": "Bundles",
+      "heading": "Featured bundles",
+      "empty": "No bundles yet — be the first to build one."
+    },
+    "songs": {
+      "tab": "Songs",
+      "heading": "Fresh songs",
+      "empty": "No songs yet — add one to get started."
+    }
+  },
+  "board": {
+    "switchLabel": "Choose a topic",
+    "play": {
+      "tab": "How to play",
+      "title": "How to play",
+      "intro": "Pick a bundle, fill in the blanks, chase a perfect run.",
+      "step1": "Choose a bundle or a single song from the shelf.",
+      "step2": "Read the lyrics and type the missing words into the gaps.",
+      "step3": "Score every blank you get right and compare your run with friends."
+    },
+    "create": {
+      "tab": "How to create",
+      "title": "Make your own",
+      "intro": "Turn any song into a round in a couple of minutes.",
+      "step1": "Search for a song and pull in its lyrics.",
+      "step2": "Pick the words to hide — the tricky ones make the best rounds.",
+      "step3": "Group up to ten songs into a bundle and publish it."
+    }
   },
   "language": {
     "label": "Language",

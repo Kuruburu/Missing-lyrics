@@ -10,13 +10,20 @@
   --color-secondary: #e7eb71;
   --color-accent: #10b981;
 
+  /* Action gradient — buttons and other calls to action. Deep violet -> rose
+     sits opposite the yellow-green background on the colour wheel, so it reads
+     as a distinct object on top of it: >=3.9:1 against the lightest part of the
+     background, and 6:1 for white label text. */
+  --color-action-from: #e691d2;
+  --color-action-to: #ebe067;
+
   /* Ink — dark, slightly green-tinted. Tuned for contrast on the
      primary -> secondary gradient (~9.8:1 on primary, ~13:1 on secondary). */
   --color-ink: #11291c;
   --color-ink-muted: #3a5344;
 
-  --font-display: var(--font-fredoka), ui-rounded, "Trebuchet MS", system-ui,
-    sans-serif;
+  --font-display:
+    var(--font-fredoka), ui-rounded, "Trebuchet MS", system-ui, sans-serif;
   --font-sans: var(--font-nunito), ui-sans-serif, system-ui, sans-serif;
   --font-lyrics: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
 }
@@ -40,6 +47,7 @@
      <h1 className="text-title">      playful, outlined, sits on the gradient
      <h2 className="text-subtitle">   playful, dark ink
      <span className="text-label">    playful at body size (buttons, form labels)
+     <span className="text-label-invert"> same, but white — for dark surfaces
      <p className="text-lyrics">      large + very readable, genius.com-ish
      <p className="text-default">     regular body copy
      <p className="text-description"> smaller + dimmer secondary copy
@@ -77,6 +85,15 @@
   color: var(--color-ink);
 }
 
+@utility text-label-invert {
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: 1rem;
+  line-height: 1.4;
+  letter-spacing: 0.01em;
+  color: #ffffff;
+}
+
 @utility text-lyrics {
   font-family: var(--font-lyrics);
   font-weight: 400;
@@ -101,4 +118,61 @@
   font-size: 0.875rem;
   line-height: 1.55;
   color: var(--color-ink-muted);
+}
+
+/* ---------------------------------------------------------------------------
+   Surface utilities
+   The "cartoon sticker" look: a chunky ink outline plus a hard offset shadow
+   directly below it (no blur), so every surface reads as a solid object lying
+   on the gradient. One class = radius + border + fill + shadow.
+     .surface-screen  the outer frame that holds the whole UI
+     .surface-panel   a region inside the frame
+     .surface-card    a small tile inside a panel (library cards)
+     .surface-inset   a recessed well (scroll tracks, toggle backgrounds)
+   ------------------------------------------------------------------------ */
+
+@utility surface-screen {
+  border-radius: 2.25rem;
+  border: 3px solid var(--color-ink);
+  background: rgb(255 255 255 / 0.3);
+  backdrop-filter: blur(10px);
+  box-shadow:
+    0 10px 0 0 var(--color-ink),
+    0 24px 45px -18px rgb(17 41 28 / 0.55);
+}
+
+@utility surface-panel {
+  border-radius: 1.5rem;
+  border: 2px solid var(--color-ink);
+  background: rgb(255 255 255 / 0.32);
+  box-shadow: 0 5px 0 0 var(--color-ink);
+}
+
+@utility surface-card {
+  border-radius: 1.25rem;
+  border: 2px solid var(--color-ink);
+  background: rgb(255 255 255 / 0.92);
+  box-shadow: 0 4px 0 0 var(--color-ink);
+}
+
+@utility surface-inset {
+  border-radius: 999px;
+  border: 2px solid var(--color-ink);
+  background: rgb(17 41 28 / 0.08);
+}
+
+/* ---------------------------------------------------------------------------
+   Horizontal shelf
+   `overflow-x: scroll` rather than `auto` on purpose: the scrollbar's gutter
+   stays reserved even when the shelf holds two cards, so switching between
+   bundles and songs never changes the panel's height. The thin, ink-coloured
+   bar then reads as a deliberate rail instead of a stray OS scrollbar.
+   ------------------------------------------------------------------------ */
+
+@utility shelf-scroller {
+  overflow-x: scroll;
+  overflow-y: hidden;
+  overscroll-behavior-x: contain;
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-ink-muted) rgb(17 41 28 / 0.08);
 }

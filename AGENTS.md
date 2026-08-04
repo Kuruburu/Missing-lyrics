@@ -5,13 +5,14 @@ Next.js 16 (App Router, Turbopack) + Auth.js v5 + Prisma v7 + Tailwind v4.
 ## Typography
 
 Every piece of text gets **exactly one** typography utility from `app/globals.css` and
-nothing else. These six classes are the complete set:
+nothing else. These seven classes are the complete set:
 
 | Class              | Use for                                            |
 | ------------------ | -------------------------------------------------- |
 | `text-title`       | Page / screen titles (playful, outlined)           |
 | `text-subtitle`    | Section headings (playful)                         |
 | `text-label`       | Buttons, form labels, chips (playful, body size)   |
+| `text-label-invert`| Same as `text-label`, white — on dark surfaces     |
 | `text-lyrics`      | Lyrics and anything read at length (large, legible)|
 | `text-default`     | Regular body copy                                  |
 | `text-description` | Secondary / helper copy (smaller, dimmer)          |
@@ -41,12 +42,30 @@ Layout utilities are fine and expected alongside them: `text-center`, `mb-4`, `p
 <p className="text-sm text-gray-300">…</p>
 ```
 
-If a design needs a look none of the six cover, add a **new** `@utility` to
+If a design needs a look none of the seven cover, add a **new** `@utility` to
 `app/globals.css` (with family + size + weight + leading + color) and document it in the
 table above — do not compose it inline in a component.
 
 The gradient background (`from-primary to-secondary`) is bright, so all text colors are
 dark ink by design. Light text will be unreadable on it.
+
+## Surfaces
+
+The screen is built from "stickers": a chunky ink outline plus a hard, unblurred
+offset shadow, so every box reads as a solid object lying on the gradient. Four
+utilities in `app/globals.css` cover it — use them instead of composing
+border/radius/shadow inline:
+
+| Class            | Use for                                              |
+| ---------------- | ---------------------------------------------------- |
+| `surface-screen` | The outer frame that holds the whole UI              |
+| `surface-panel`  | A region inside the frame                            |
+| `surface-card`   | A small tile inside a panel (library cards)          |
+| `surface-inset`  | A recessed well (toggle tracks)                      |
+
+Buttons carry the same look through the `raised` style in `components/button.tsx`.
+If a surface needs a look these don't cover, add a new `@utility` and this row —
+don't inline it.
 
 ## Internationalization
 

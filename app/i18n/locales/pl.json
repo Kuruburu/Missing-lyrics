@@ -1,14 +1,56 @@
 {
   "app": {
-    "title": "Auth.js + Prisma"
+    "title": "Brakujące teksty"
   },
   "auth": {
+    "signIn": "Zaloguj się",
     "signInWith": "Zaloguj się przez {{provider}}",
     "signOut": "Wyloguj się",
     "signedInAs": "Zalogowano jako:"
   },
   "home": {
-    "prismaData": "Dane pobrane z bazy przez Prismę:"
+    "startPlaying": "Zacznij grać",
+    "browseAndCreate": "Przeglądaj i twórz"
+  },
+  "about": {
+    "title": "O co chodzi?",
+    "lead": "Brakujące teksty to gra w zgadywanie oparta na piosenkach, które znasz na pamięć.",
+    "body": "Bierzemy utwór, wycinamy z jego tekstu słowa i dajemy Ci resztę. Twoim zadaniem jest uzupełnić luki — linijka po linijce, słowo po słowie — zanim piosenka się skończy. Im więcej trafisz, tym więcej punktów zostaje na koncie.",
+    "closing": "Zagraj gotowy zestaw albo sam potnij ulubioną piosenkę i zobacz, jak poradzą sobie z nią znajomi."
+  },
+  "library": {
+    "play": "Zagraj",
+    "switchLabel": "Pokaż zestawy albo utwory",
+    "songCount": "Utwory: {{count}}",
+    "bundles": {
+      "tab": "Zestawy",
+      "heading": "Polecane zestawy",
+      "empty": "Nie ma jeszcze zestawów — stwórz pierwszy."
+    },
+    "songs": {
+      "tab": "Utwory",
+      "heading": "Świeże utwory",
+      "empty": "Nie ma jeszcze utworów — dodaj pierwszy."
+    }
+  },
+  "board": {
+    "switchLabel": "Wybierz temat",
+    "play": {
+      "tab": "Jak grać",
+      "title": "Jak grać",
+      "intro": "Wybierz zestaw, uzupełnij luki, poluj na komplet punktów.",
+      "step1": "Wybierz zestaw albo pojedynczy utwór z półki.",
+      "step2": "Czytaj tekst i wpisuj brakujące słowa w luki.",
+      "step3": "Zdobywaj punkty za trafienia i porównuj wyniki ze znajomymi."
+    },
+    "create": {
+      "tab": "Jak tworzyć",
+      "title": "Stwórz własne",
+      "intro": "Zamień dowolną piosenkę w rundę w kilka minut.",
+      "step1": "Znajdź piosenkę i pobierz jej tekst.",
+      "step2": "Zaznacz słowa do ukrycia — najlepsze rundy robią te podchwytliwe.",
+      "step3": "Połącz do dziesięciu utworów w zestaw i opublikuj go."
+    }
   },
   "language": {
     "label": "Język",
