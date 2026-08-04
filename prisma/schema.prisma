@@ -84,6 +84,12 @@ model Song {
   // Full lyrics with {{n}} placeholders where words were removed
   lyrics String @db.Text
 
+  // Title + artist, lower-cased and stripped of diacritics by
+  // normalizeForSearch() in lib/search.ts. Written on every create/update so
+  // search can be diacritic-insensitive ("pokaz" finds "Pokaż") without
+  // depending on the unaccent extension being installed.
+  searchText String @default("") @map("search_text")
+
   createdById String @map("created_by_id")
   createdBy   User   @relation("SongCreator", fields: [createdById], references: [id])
 
@@ -119,6 +125,9 @@ model Bundle {
   name        String
   description String?
   isPublished Boolean @default(false) @map("is_published")
+
+  // Name + description, normalized the same way as Song.searchText.
+  searchText String @default("") @map("search_text")
 
   createdById String @map("created_by_id")
   createdBy   User   @relation("BundleCreator", fields: [createdById], references: [id])

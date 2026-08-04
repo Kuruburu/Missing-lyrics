@@ -1,11 +1,5 @@
 "use client";
 
-/**
- * Two-or-more-way switch styled as a pill track with a raised chip on the
- * active option. Used both for the library's bundles/songs switch and for the
- * info board's tabs so the two read as the same control.
- */
-
 export interface SegmentedOption<T extends string> {
   value: T;
   label: string;
@@ -28,7 +22,6 @@ interface SegmentedToggleProps<T extends string> {
   value: T;
   onChange: (value: T) => void;
   size?: SegmentedSize;
-  /** Announced to screen readers — the control has no visible label. */
   label: string;
   className?: string;
 }
@@ -57,9 +50,7 @@ export function SegmentedToggle<T extends string>({
             aria-pressed={isActive}
             onClick={() => onChange(option.value)}
             className={`text-label rounded-full transition duration-150 ${optionSizes[size]} ${
-              isActive
-                ? "bg-white shadow-[0_2px_0_0_var(--color-ink)] -translate-y-px"
-                : "opacity-70 hover:opacity-100"
+              isActive ? "bg-white shadow-[0_2px_0_0_var(--color-ink)] -translate-y-px" : "opacity-70 hover:opacity-100"
             }`}
           >
             {option.label}

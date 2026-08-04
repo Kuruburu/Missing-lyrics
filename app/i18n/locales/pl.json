@@ -33,6 +33,66 @@
       "empty": "Nie ma jeszcze utworów — dodaj pierwszy."
     }
   },
+  "setup": {
+    "back": "Wróć",
+    "add": "Dodaj",
+    "picked": "Dodano",
+    "remove": "Usuń z listy",
+    "reorder": "Przeciągnij, by zmienić kolejność",
+    "start": "Rozpocznij grę",
+    "limitReached": "Masz już komplet {{max}} — usuń jeden, żeby dodać inny.",
+    "modeLabel": "Zagraj utwory albo zestaw",
+    "mode": {
+      "songs": "Własny zestaw",
+      "bundle": "Gotowy zestaw"
+    },
+    "list": {
+      "title": "Twoja lista",
+      "counter": "{{selected}} / {{max}}"
+    },
+    "search": {
+      "songs": "Szukaj utworów i wykonawców",
+      "bundle": "Szukaj zestawów",
+      "clear": "Wyczyść wyszukiwanie",
+      "searching": "Szukam…",
+      "empty": "Nic nie pasuje do \"{{query}}\"."
+    },
+    "options": {
+      "title": "Podczas gry",
+      "showCover": {
+        "label": "Pokaż okładkę",
+        "hint": "Okładka albumu widoczna obok tekstu."
+      },
+      "showTitle": {
+        "label": "Pokaż tytuł utworu",
+        "hint": "Ukryj go, a tytuł też trzeba zgadnąć."
+      },
+      "showArtist": {
+        "label": "Pokaż wykonawcę",
+        "hint": "Kto nagrał utwór, zostaje na ekranie."
+      }
+    },
+    "picker": {
+      "songs": {
+        "title": "Utwory",
+        "hint": "Dodaj maksymalnie dziesięć, w dowolnej kolejności."
+      },
+      "bundle": {
+        "title": "Zestawy",
+        "hint": "Wybierz jeden gotowy zestaw i graj."
+      }
+    },
+    "empty": {
+      "songs": {
+        "title": "Nic jeszcze nie wybrano",
+        "hint": "Dodaj utwory z lewej, a potem ustaw je w wybranej kolejności."
+      },
+      "bundle": {
+        "title": "Nie wybrano zestawu",
+        "hint": "Wybierz jeden z lewej, a pojawi się tutaj."
+      }
+    }
+  },
   "board": {
     "switchLabel": "Wybierz temat",
     "play": {

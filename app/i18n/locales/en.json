@@ -33,6 +33,66 @@
       "empty": "No songs yet — add one to get started."
     }
   },
+  "setup": {
+    "back": "Back",
+    "add": "Add",
+    "picked": "Added",
+    "remove": "Remove from the list",
+    "reorder": "Drag to reorder",
+    "start": "Start the game",
+    "limitReached": "That's the full {{max}} — remove one to swap it out.",
+    "modeLabel": "Play songs or a bundle",
+    "mode": {
+      "songs": "My own set",
+      "bundle": "A bundle"
+    },
+    "list": {
+      "title": "Your line-up",
+      "counter": "{{selected}} / {{max}}"
+    },
+    "search": {
+      "songs": "Search songs and artists",
+      "bundle": "Search bundles",
+      "clear": "Clear the search",
+      "searching": "Searching…",
+      "empty": "Nothing matches \"{{query}}\"."
+    },
+    "options": {
+      "title": "While you play",
+      "showCover": {
+        "label": "Show the cover",
+        "hint": "The album art sits next to the lyrics."
+      },
+      "showTitle": {
+        "label": "Show the song title",
+        "hint": "Hide it and the title is a guess too."
+      },
+      "showArtist": {
+        "label": "Show the artist",
+        "hint": "Who recorded it stays on screen."
+      }
+    },
+    "picker": {
+      "songs": {
+        "title": "Songs",
+        "hint": "Add up to ten, in any order you like."
+      },
+      "bundle": {
+        "title": "Bundles",
+        "hint": "Pick one ready-made set and you're off."
+      }
+    },
+    "empty": {
+      "songs": {
+        "title": "Nothing lined up yet",
+        "hint": "Add songs from the left, then drag them into the order you want."
+      },
+      "bundle": {
+        "title": "No bundle chosen",
+        "hint": "Pick one from the left to see it here."
+      }
+    }
+  },
   "board": {
     "switchLabel": "Choose a topic",
     "play": {

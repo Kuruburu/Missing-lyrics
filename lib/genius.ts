@@ -158,7 +158,7 @@ export class GeniusApiError extends Error {
     message: string,
     readonly status?: number,
     readonly path?: string,
-    readonly cause?: unknown,
+    readonly cause?: unknown
   ) {
     super(message);
     this.name = "GeniusApiError";
@@ -179,7 +179,7 @@ async function fetchClientCredentialsToken(): Promise<string> {
 
   if (!clientId || !clientSecret) {
     throw new GeniusApiError(
-      "Missing Genius credentials: set GENIUS_ACCESS_TOKEN, or GENIUS_CLIENT_ID and GENIUS_CLIENT_SECRET.",
+      "Missing Genius credentials: set GENIUS_ACCESS_TOKEN, or GENIUS_CLIENT_ID and GENIUS_CLIENT_SECRET."
     );
   }
 
@@ -191,13 +191,11 @@ async function fetchClientCredentialsToken(): Promise<string> {
         client_secret: clientSecret,
         grant_type: "client_credentials",
       }),
-      { headers: { "Content-Type": "application/x-www-form-urlencoded" } },
+      { headers: { "Content-Type": "application/x-www-form-urlencoded" } }
     );
 
     if (!data?.access_token) {
-      throw new GeniusApiError(
-        "Genius token response contained no access_token",
-      );
+      throw new GeniusApiError("Genius token response contained no access_token");
     }
     return data.access_token;
   } catch (error) {
@@ -212,12 +210,10 @@ function getAccessToken(): Promise<string> {
 
   // Cache the promise, not the value, so concurrent callers share one request.
   // Drop it on failure so the next call retries.
-  globalForGenius.geniusToken ??= fetchClientCredentialsToken().catch(
-    (error) => {
-      globalForGenius.geniusToken = undefined;
-      throw error;
-    },
-  );
+  globalForGenius.geniusToken ??= fetchClientCredentialsToken().catch((error) => {
+    globalForGenius.geniusToken = undefined;
+    throw error;
+  });
 
   return globalForGenius.geniusToken;
 }
@@ -231,15 +227,10 @@ function toGeniusError(error: unknown, path: string): GeniusApiError {
       `Genius API ${path} failed${status ? ` with ${status}` : ""}: ${apiMessage ?? axiosError.message}`,
       status,
       path,
-      error,
+      error
     );
   }
-  return new GeniusApiError(
-    `Genius API ${path} failed`,
-    undefined,
-    path,
-    error,
-  );
+  return new GeniusApiError(`Genius API ${path} failed`, undefined, path, error);
 }
 
 export const geniusClient: AxiosInstance = axios.create({
@@ -266,15 +257,13 @@ interface RequestOptions {
 async function get<T>(
   path: string,
   params: Record<string, unknown> = {},
-  { accessToken, signal }: RequestOptions = {},
+  { accessToken, signal }: RequestOptions = {}
 ): Promise<T> {
   try {
     const { data } = await geniusClient.get<GeniusEnvelope<T>>(path, {
       params,
       signal,
-      headers: accessToken
-        ? { Authorization: `Bearer ${accessToken}` }
-        : undefined,
+      headers: accessToken ? { Authorization: `Bearer ${accessToken}` } : undefined,
     });
     return data.response;
   } catch (error) {
@@ -283,42 +272,31 @@ async function get<T>(
 }
 
 /** `GET /search` — search songs hosted on Genius. */
-export function searchSongs(
-  q: string,
-  options: RequestOptions & { page?: number; perPage?: number } = {},
-) {
+export function searchSongs(q: string, options: RequestOptions & { page?: number; perPage?: number } = {}) {
   const { page, perPage, ...request } = options;
-  return get<GeniusSearchResponse>(
-    "/search",
-    { q, page, per_page: perPage },
-    request,
-  );
+  return get<GeniusSearchResponse>("/search", { q, page, per_page: perPage }, request);
 }
 
 /** `GET /songs/:id` — full data for one song (no lyrics; the API never returns them). */
 export function getSong(
   id: number | string,
-  options: RequestOptions & { textFormat?: TextFormat | TextFormat[] } = {},
+  options: RequestOptions & { textFormat?: TextFormat | TextFormat[] } = {}
 ) {
   const { textFormat, ...request } = options;
-  return get<{ song: GeniusSong }>(
-    `/songs/${id}`,
-    { text_format: joinFormats(textFormat) },
-    request,
-  ).then((response) => response.song);
+  return get<{ song: GeniusSong }>(`/songs/${id}`, { text_format: joinFormats(textFormat) }, request).then(
+    (response) => response.song
+  );
 }
 
 /** `GET /artists/:id` */
 export function getArtist(
   id: number | string,
-  options: RequestOptions & { textFormat?: TextFormat | TextFormat[] } = {},
+  options: RequestOptions & { textFormat?: TextFormat | TextFormat[] } = {}
 ) {
   const { textFormat, ...request } = options;
-  return get<{ artist: GeniusArtist }>(
-    `/artists/${id}`,
-    { text_format: joinFormats(textFormat) },
-    request,
-  ).then((response) => response.artist);
+  return get<{ artist: GeniusArtist }>(`/artists/${id}`, { text_format: joinFormats(textFormat) }, request).then(
+    (response) => response.artist
+  );
 }
 
 /** `GET /artists/:id/songs` — 20 per page by default. */
@@ -328,13 +306,13 @@ export function getArtistSongs(
     sort?: "title" | "popularity";
     page?: number;
     perPage?: number;
-  } = {},
+  } = {}
 ) {
   const { sort, page, perPage, ...request } = options;
   return get<{ songs: GeniusSongBrief[]; next_page: number | null }>(
     `/artists/${id}/songs`,
     { sort, page, per_page: perPage },
-    request,
+    request
   );
 }
 
@@ -350,17 +328,9 @@ export function getReferents(
     textFormat?: TextFormat | TextFormat[];
     page?: number;
     perPage?: number;
-  },
+  }
 ) {
-  const {
-    songId,
-    webPageId,
-    createdById,
-    textFormat,
-    page,
-    perPage,
-    ...request
-  } = options;
+  const { songId, webPageId, createdById, textFormat, page, perPage, ...request } = options;
   return get<{ referents: GeniusReferent[] }>(
     "/referents",
     {
@@ -371,20 +341,20 @@ export function getReferents(
       page,
       per_page: perPage,
     },
-    request,
+    request
   ).then((response) => response.referents);
 }
 
 /** `GET /annotations/:id` */
 export function getAnnotation(
   id: number | string,
-  options: RequestOptions & { textFormat?: TextFormat | TextFormat[] } = {},
+  options: RequestOptions & { textFormat?: TextFormat | TextFormat[] } = {}
 ) {
   const { textFormat, ...request } = options;
   return get<{ annotation: GeniusAnnotation }>(
     `/annotations/${id}`,
     { text_format: joinFormats(textFormat) },
-    request,
+    request
   ).then((response) => response.annotation);
 }
 
@@ -394,7 +364,7 @@ export function getAnnotation(
  */
 export function lookupWebPage(
   urls: { rawAnnotatableUrl?: string; canonicalUrl?: string; ogUrl?: string },
-  options: RequestOptions = {},
+  options: RequestOptions = {}
 ) {
   return get<{ web_page: GeniusWebPage }>(
     "/web_pages/lookup",
@@ -403,7 +373,7 @@ export function lookupWebPage(
       canonical_url: urls.canonicalUrl,
       og_url: urls.ogUrl,
     },
-    options,
+    options
   ).then((response) => response.web_page);
 }
 
@@ -414,14 +384,12 @@ export function lookupWebPage(
 export function getAccount(
   options: RequestOptions & { textFormat?: TextFormat | TextFormat[] } & {
     accessToken: string;
-  },
+  }
 ) {
   const { textFormat, ...request } = options;
-  return get<{ user: GeniusUser }>(
-    "/account",
-    { text_format: joinFormats(textFormat) },
-    request,
-  ).then((response) => response.user);
+  return get<{ user: GeniusUser }>("/account", { text_format: joinFormats(textFormat) }, request).then(
+    (response) => response.user
+  );
 }
 
 function joinFormats(format?: TextFormat | TextFormat[]) {

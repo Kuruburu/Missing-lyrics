@@ -1,0 +1,3 @@
+app/generated/
+.next/
+pnpm-lock.yaml

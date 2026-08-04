@@ -1,6 +1,7 @@
 import "dotenv/config";
 import { pathToFileURL } from "node:url";
 import prisma from "../lib/prisma";
+import { buildSearchText } from "../lib/search";
 import { RAW_SONGS, type RawGeniusSong } from "./seed-data";
 
 /**
@@ -121,10 +122,7 @@ function isGuessable(word: string): boolean {
  * Selection is a fixed stride offset by the song's Genius id: deterministic
  * across runs (so re-seeding is stable) but positioned differently per song.
  */
-function blankOutLyrics(
-  lyrics: string,
-  geniusId: number,
-): { lyrics: string; blanks: ParsedBlank[] } {
+function blankOutLyrics(lyrics: string, geniusId: number): { lyrics: string; blanks: ParsedBlank[] } {
   const lines = lyrics.split("\n");
   const sections: (string | null)[] = [];
   let currentSection: string | null = null;
@@ -161,19 +159,14 @@ function blankOutLyrics(
 
   const stride = Math.max(1, Math.floor(candidates.length / BLANKS_PER_SONG));
   const offset = candidates.length ? geniusId % stride : 0;
-  const chosen = candidates.filter(
-    (_, i) => i >= offset && (i - offset) % stride === 0,
-  );
+  const chosen = candidates.filter((_, i) => i >= offset && (i - offset) % stride === 0);
 
   const blanks: ParsedBlank[] = [];
   const output = [...lines];
   chosen.forEach((candidate, i) => {
     const index = i + 1;
     const line = output[candidate.line];
-    output[candidate.line] =
-      line.slice(0, candidate.start) +
-      `{{${index}}}` +
-      line.slice(candidate.end);
+    output[candidate.line] = line.slice(0, candidate.start) + `{{${index}}}` + line.slice(candidate.end);
     blanks.push({
       index,
       answer: candidate.word,
@@ -244,6 +237,7 @@ async function main() {
         lyrics,
         thumbnailUrl: raw.albumArt,
         geniusUrl: raw.url,
+        searchText: buildSearchText(title, artist),
       },
       create: {
         id: `seed-song-${raw.id}`,
@@ -253,6 +247,7 @@ async function main() {
         lyrics,
         thumbnailUrl: raw.albumArt,
         geniusUrl: raw.url,
+        searchText: buildSearchText(title, artist),
         createdById: curator.id,
       },
     });
@@ -269,9 +264,7 @@ async function main() {
 
   for (const bundle of BUNDLES) {
     if (bundle.geniusIds.length > MAX_SONGS_PER_BUNDLE) {
-      throw new Error(
-        `Bundle "${bundle.name}" has ${bundle.geniusIds.length} songs, max is ${MAX_SONGS_PER_BUNDLE}`,
-      );
+      throw new Error(`Bundle "${bundle.name}" has ${bundle.geniusIds.length} songs, max is ${MAX_SONGS_PER_BUNDLE}`);
     }
 
     const created = await prisma.bundle.upsert({
@@ -280,12 +273,14 @@ async function main() {
         name: bundle.name,
         description: bundle.description,
         isPublished: bundle.isPublished,
+        searchText: buildSearchText(bundle.name, bundle.description),
       },
       create: {
         id: bundle.id,
         name: bundle.name,
         description: bundle.description,
         isPublished: bundle.isPublished,
+        searchText: buildSearchText(bundle.name, bundle.description),
         createdById: curator.id,
       },
     });
@@ -297,29 +292,22 @@ async function main() {
       data: bundle.geniusIds.map((geniusId, i) => {
         const songId = songIdByGeniusId.get(geniusId);
         if (!songId) {
-          throw new Error(
-            `Bundle "${bundle.name}" references unknown geniusId ${geniusId}`,
-          );
+          throw new Error(`Bundle "${bundle.name}" references unknown geniusId ${geniusId}`);
         }
         return { bundleId: created.id, songId, order: i + 1 };
       }),
     });
 
     const state = bundle.isPublished ? "published" : "draft";
-    console.log(
-      `  bundle "${bundle.name}" — ${bundle.geniusIds.length} songs (${state})`,
-    );
+    console.log(`  bundle "${bundle.name}" — ${bundle.geniusIds.length} songs (${state})`);
   }
 
-  console.log(
-    `\nSeeded ${RAW_SONGS.length} songs and ${BUNDLES.length} bundles.`,
-  );
+  console.log(`\nSeeded ${RAW_SONGS.length} songs and ${BUNDLES.length} bundles.`);
 }
 
 // Only seed when run as a script, so importing prepareSong (for a test or a
 // one-off inspection) doesn't quietly write to the database.
-const invokedDirectly =
-  !!process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href;
+const invokedDirectly = !!process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href;
 
 if (invokedDirectly) {
   main()

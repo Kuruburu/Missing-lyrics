@@ -1,4 +1,5 @@
-import type { ButtonHTMLAttributes, ReactNode } from "react";
+import Link from "next/link";
+import type { ButtonHTMLAttributes, ComponentProps, ReactNode } from "react";
 
 /**
  * Shared button.
@@ -38,6 +39,17 @@ const sizes: Record<ButtonSize, string> = {
   lg: "px-8 py-3.5",
 };
 
+interface ButtonStyleProps {
+  variant?: ButtonVariant;
+  size?: ButtonSize;
+  className?: string;
+}
+
+/** Shared by <Button> and <ButtonLink> so the two never drift apart. */
+export function buttonClassName({ variant = "primary", size = "md", className = "" }: ButtonStyleProps = {}) {
+  return `${base} ${variants[variant]} ${sizes[size]} ${className}`;
+}
+
 interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
   variant?: ButtonVariant;
   size?: ButtonSize;
@@ -53,14 +65,20 @@ export function Button({
   ...props
 }: ButtonProps) {
   return (
-    <button
-      type={type}
-      className={`${base} ${variants[variant]} ${sizes[size]} ${className}`}
-      {...props}
-    >
+    <button type={type} className={buttonClassName({ variant, size, className })} {...props}>
       {children}
     </button>
   );
+}
+
+/** A link that looks like a button — for navigation, where <button> is wrong. */
+export function ButtonLink({
+  variant = "primary",
+  size = "md",
+  className = "",
+  ...props
+}: ComponentProps<typeof Link> & ButtonStyleProps) {
+  return <Link className={buttonClassName({ variant, size, className })} {...props} />;
 }
 
 export default Button;

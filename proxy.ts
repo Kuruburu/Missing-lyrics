@@ -10,7 +10,5 @@ const i18nProxy = createProxy(i18nConfig);
 export const proxy = auth((req) => i18nProxy(req));
 
 export const config = {
-  matcher: [
-    "/((?!api|_next/static|_next/image|assets|favicon.ico|sw.js|site.webmanifest).*)",
-  ],
+  matcher: ["/((?!api|_next/static|_next/image|assets|favicon.ico|sw.js|site.webmanifest).*)"],
 };

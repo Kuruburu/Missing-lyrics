@@ -2,14 +2,9 @@
 
 import { useState } from "react";
 import { useT } from "next-i18next/client";
-import { LibraryCard } from "@/components/library-card";
 import { SegmentedToggle } from "@/components/segmented-toggle";
 import type { Library, LibraryMode } from "@/lib/library";
-
-/**
- * Horizontally scrolling shelf of bundles or songs, with the bundles/songs
- * switch sitting underneath it.
- */
+import LibraryCard from "./library-card";
 
 export function LibraryShelf({ library }: { library: Library }) {
   const { t } = useT();
@@ -24,25 +19,18 @@ export function LibraryShelf({ library }: { library: Library }) {
       {items.length > 0 ? (
         <div className="shelf-scroller -mx-1 flex snap-x snap-mandatory gap-3 px-1 pt-1 pb-3">
           {items.map((item) => (
-            <div key={item.id} className="snap-start">
-              <LibraryCard
-                title={item.title}
-                meta={
-                  mode === "bundles"
-                    ? t("library.songCount", { count: item.songCount ?? 0 })
-                    : (item.artist ?? "")
-                }
-                description={item.description}
-                imageUrl={item.imageUrl}
-                playLabel={t("library.play")}
-              />
-            </div>
+            <LibraryCard
+              key={item.id}
+              title={item.title}
+              meta={mode === "bundles" ? t("library.songCount", { count: item.songCount ?? 0 }) : (item.artist ?? "")}
+              description={item.description}
+              imageUrl={item.imageUrl}
+              playLabel={t("library.play")}
+            />
           ))}
         </div>
       ) : (
-        <p className="text-description py-8 text-center">
-          {t(`library.${mode}.empty`)}
-        </p>
+        <p className="text-description py-8 text-center">{t(`library.${mode}.empty`)}</p>
       )}
 
       <SegmentedToggle

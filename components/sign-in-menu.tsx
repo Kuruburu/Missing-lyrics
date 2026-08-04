@@ -35,28 +35,15 @@ export function SignInMenu({ label, providers, onSelect }: SignInMenuProps) {
 
   return (
     <div ref={containerRef} className="relative">
-      <Button
-        aria-expanded={isOpen}
-        aria-haspopup="menu"
-        onClick={() => setIsOpen((open) => !open)}
-      >
+      <Button aria-expanded={isOpen} aria-haspopup="menu" onClick={() => setIsOpen((open) => !open)}>
         {label}
       </Button>
 
       {isOpen ? (
-        <div
-          role="menu"
-          className="surface-panel absolute top-full right-0 z-20 mt-3 flex w-44 flex-col gap-2 p-3"
-        >
+        <div role="menu" className="surface-panel absolute top-full right-0 z-20 mt-3 flex w-44 flex-col gap-2 p-3">
           {providers.map((provider) => (
             <form key={provider.id} action={() => onSelect(provider.id)}>
-              <Button
-                role="menuitem"
-                type="submit"
-                variant="secondary"
-                size="sm"
-                className="w-full"
-              >
+              <Button role="menuitem" type="submit" variant="secondary" size="sm" className="w-full">
                 {provider.label}
               </Button>
             </form>

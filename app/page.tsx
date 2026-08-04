@@ -1,8 +1,9 @@
 import { getT } from "@/app/i18n/server";
-import { Button } from "@/components/button";
+import { Button, ButtonLink } from "@/components/button";
 import { InfoBoard } from "@/components/info-board";
 import { LanguageSwitcher } from "@/components/language-switcher";
-import { LibraryShelf } from "@/components/library-shelf";
+import LibraryShelf from "@/components/library/library-shelf";
+import { Screen } from "@/components/screen";
 import { UserMenu } from "@/components/user-menu";
 import { getLibrary } from "@/lib/library";
 
@@ -20,47 +21,42 @@ export default async function Home() {
   const library = await getLibrary();
 
   return (
-    <main className="flex min-h-screen flex-col items-center justify-center p-4 sm:p-6 lg:p-8">
-      {/* Outside the frame, straddling its top edge. */}
-      <h1 className="text-title relative z-10 -mb-4 text-center sm:-mb-5">
-        {t("app.title")}
-      </h1>
+    <Screen>
+      <div className="grid items-stretch gap-4 sm:gap-5 lg:min-h-0 lg:flex-1 lg:grid-cols-[minmax(0,1.35fr)_minmax(0,1fr)]">
+        {/* Left column */}
+        <div className="flex min-h-0 flex-col gap-4 sm:gap-5">
+          <LibraryShelf library={library} />
 
-      <div className="surface-screen w-full max-w-6xl p-4 pt-7 sm:p-6 sm:pt-9">
-        <div className="grid items-stretch gap-4 sm:gap-5 lg:grid-cols-[minmax(0,1.35fr)_minmax(0,1fr)]">
-          {/* Left column */}
-          <div className="flex flex-col gap-4 sm:gap-5">
-            <LibraryShelf library={library} />
+          <section className="surface-panel min-h-0 flex-1 overflow-y-auto p-5">
+            <h2 className="text-subtitle mb-2">{t("about.title")}</h2>
+            <p className="text-default mb-3">{t("about.lead")}</p>
+            <p className="text-description mb-3">{t("about.body")}</p>
+            <p className="text-description">{t("about.closing")}</p>
+          </section>
 
-            <section className="surface-panel flex-1 p-5">
-              <h2 className="text-subtitle mb-2">{t("about.title")}</h2>
-              <p className="text-default mb-3">{t("about.lead")}</p>
-              <p className="text-description mb-3">{t("about.body")}</p>
-              <p className="text-description">{t("about.closing")}</p>
-            </section>
+          <div className="flex flex-wrap gap-3">
+            <ButtonLink href="/play" size="lg">
+              {t("home.startPlaying")}
+            </ButtonLink>
+            <Button variant="secondary" size="lg">
+              {t("home.browseAndCreate")}
+            </Button>
+          </div>
+        </div>
 
-            <div className="flex flex-wrap gap-3">
-              <Button size="lg">{t("home.startPlaying")}</Button>
-              <Button variant="secondary" size="lg">
-                {t("home.browseAndCreate")}
-              </Button>
-            </div>
+        {/* Right column */}
+        <div className="flex min-h-0 flex-col gap-4 sm:gap-5">
+          <div className="flex justify-end">
+            <UserMenu />
           </div>
 
-          {/* Right column */}
-          <div className="flex flex-col gap-4 sm:gap-5">
-            <div className="flex justify-end">
-              <UserMenu />
-            </div>
+          <InfoBoard className="min-h-0 flex-1 overflow-y-auto" />
 
-            <InfoBoard className="flex-1" />
-
-            <div className="flex justify-end">
-              <LanguageSwitcher />
-            </div>
+          <div className="flex justify-end">
+            <LanguageSwitcher />
           </div>
         </div>
       </div>
-    </main>
+    </Screen>
   );
 }

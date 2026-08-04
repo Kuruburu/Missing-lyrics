@@ -20,10 +20,9 @@
   /* Ink — dark, slightly green-tinted. Tuned for contrast on the
      primary -> secondary gradient (~9.8:1 on primary, ~13:1 on secondary). */
   --color-ink: #11291c;
-  --color-ink-muted: #3a5344;
+  --color-ink-muted: #1f2923;
 
-  --font-display:
-    var(--font-fredoka), ui-rounded, "Trebuchet MS", system-ui, sans-serif;
+  --font-display: var(--font-fredoka), ui-rounded, "Trebuchet MS", system-ui, sans-serif;
   --font-sans: var(--font-nunito), ui-sans-serif, system-ui, sans-serif;
   --font-lyrics: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
 }
@@ -69,7 +68,7 @@
 @utility text-subtitle {
   font-family: var(--font-display);
   font-weight: 600;
-  font-size: clamp(1.25rem, 3vw, 1.75rem);
+  font-size: clamp(2rem, 5vw, 3rem);
   line-height: 1.2;
   letter-spacing: -0.005em;
   color: var(--color-ink);
@@ -79,7 +78,7 @@
 @utility text-label {
   font-family: var(--font-display);
   font-weight: 500;
-  font-size: 1rem;
+  font-size: 1.5rem;
   line-height: 1.4;
   letter-spacing: 0.01em;
   color: var(--color-ink);
@@ -88,7 +87,7 @@
 @utility text-label-invert {
   font-family: var(--font-display);
   font-weight: 500;
-  font-size: 1rem;
+  font-size: 1.5rem;
   line-height: 1.4;
   letter-spacing: 0.01em;
   color: #ffffff;
@@ -106,16 +105,16 @@
 
 @utility text-default {
   font-family: var(--font-sans);
-  font-weight: 400;
-  font-size: 1rem;
-  line-height: 1.6;
+  font-weight: 500;
+  font-size: 1.5rem;
+  line-height: 1.4;
   color: var(--color-ink);
 }
 
 @utility text-description {
   font-family: var(--font-sans);
   font-weight: 400;
-  font-size: 0.875rem;
+  font-size: 1.25rem;
   line-height: 1.55;
   color: var(--color-ink-muted);
 }
@@ -155,10 +154,34 @@
   box-shadow: 0 4px 0 0 var(--color-ink);
 }
 
+/* An editable well — search boxes and form fields. Pale fill so it reads as
+   "type here" rather than as a disabled chip. */
+@utility surface-field {
+  border-radius: 999px;
+  border: 2px solid var(--color-ink);
+  background: rgb(255 255 255 / 0.85);
+}
+
 @utility surface-inset {
   border-radius: 999px;
   border: 2px solid var(--color-ink);
   background: rgb(17 41 28 / 0.08);
+}
+
+/* Flat on purpose: rows stack directly on top of each other, and the hard
+   offset shadow of the other surfaces would read as a gap between them. */
+@utility surface-row {
+  border-radius: 1.25rem;
+  border: 2px solid var(--color-ink);
+  background: rgb(255 255 255 / 0.9);
+}
+
+/* An empty spot waiting to be filled — the setup list before anything is
+   picked. Dashed, so it reads as "nothing here yet" rather than "broken". */
+@utility surface-slot {
+  border-radius: 1.25rem;
+  border: 2px dashed rgb(17 41 28 / 0.45);
+  background: rgb(255 255 255 / 0.25);
 }
 
 /* ---------------------------------------------------------------------------
