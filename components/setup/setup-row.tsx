@@ -14,16 +14,20 @@ interface SetupRowProps {
   handle?: ReactNode;
   /** Trailing buttons — remove, add, … */
   actions?: ReactNode;
+  /** Given, the row's badge/cover/text become one button. */
+  onSelect?: () => void;
+  /** Only meaningful alongside `onSelect`. */
+  isSelected?: boolean;
   className?: string;
   style?: CSSProperties;
 }
 
 export const SetupRow = forwardRef<HTMLLIElement, SetupRowProps>(function SetupRow(
-  { item, position = null, handle, actions, className = "", style },
+  { item, position = null, handle, actions, onSelect, isSelected = false, className = "", style },
   ref
 ) {
-  return (
-    <li ref={ref} style={style} className={`surface-row flex items-center gap-3 p-2 ${className}`}>
+  const content = (
+    <>
       {position !== null ? <span className="text-label w-5 shrink-0 text-center tabular-nums">{position}</span> : null}
 
       <div className="relative size-14 shrink-0 overflow-hidden rounded-xl border-2 border-ink bg-linear-to-br from-action-from to-action-to">
@@ -36,10 +40,29 @@ export const SetupRow = forwardRef<HTMLLIElement, SetupRowProps>(function SetupR
         )}
       </div>
 
-      <div className="min-w-0 flex-1">
+      <div className="min-w-0 flex-1 text-left">
         <p className="text-label truncate">{item.title}</p>
         {item.description ? <p className="text-description truncate">{item.description}</p> : null}
       </div>
+    </>
+  );
+
+  return (
+    <li ref={ref} style={style} className={`surface-row flex items-center gap-3 p-2 ${className}`}>
+      {onSelect ? (
+        // Only the row's own content becomes the button — a handle or an action
+        // button nested inside another button would not be valid markup.
+        <button
+          type="button"
+          onClick={onSelect}
+          aria-current={isSelected ? "true" : undefined}
+          className="flex min-w-0 flex-1 items-center gap-3 rounded-xl focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
+        >
+          {content}
+        </button>
+      ) : (
+        content
+      )}
 
       {handle}
       {actions}

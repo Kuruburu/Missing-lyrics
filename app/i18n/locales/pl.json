@@ -33,6 +33,37 @@
       "empty": "Nie ma jeszcze utworów — dodaj pierwszy."
     }
   },
+  "browse": {
+    "title": "Biblioteka",
+    "hint": "Wszystko, w co możesz zagrać, w jednym miejscu.",
+    "count": "Wyświetlono: {{count}}",
+    "search": {
+      "bundles": "Szukaj zestawów",
+      "songs": "Szukaj utworów i wykonawców",
+      "clear": "Wyczyść wyszukiwanie",
+      "searching": "Szukam…",
+      "empty": "Nic nie pasuje do \"{{query}}\"."
+    }
+  },
+  "preview": {
+    "back": "Wróć do biblioteki",
+    "songTitle": "Podgląd utworu",
+    "bundleTitle": "Podgląd zestawu",
+    "blank": "Brakujące słowo",
+    "blankCount": "Luki: {{count}}",
+    "noLyrics": "Ten utwór nie ma jeszcze zapisanego tekstu.",
+    "showBlanks": {
+      "label": "Ukryj brakujące słowa"
+    },
+    "empty": {
+      "title": "Nie ma czego czytać",
+      "hint": "Wybierz utwór z listy, żeby zobaczyć jego tekst."
+    },
+    "bundleEmpty": {
+      "title": "Ten zestaw jest pusty",
+      "hint": "Nie ma w nim utworów do podglądu."
+    }
+  },
   "setup": {
     "back": "Wróć",
     "add": "Dodaj",

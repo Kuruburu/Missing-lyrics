@@ -1,5 +1,5 @@
 import { getT } from "@/app/i18n/server";
-import { Button, ButtonLink } from "@/components/button";
+import { ButtonLink } from "@/components/button";
 import { InfoBoard } from "@/components/info-board";
 import { LanguageSwitcher } from "@/components/language-switcher";
 import LibraryShelf from "@/components/library/library-shelf";
@@ -38,9 +38,9 @@ export default async function Home() {
             <ButtonLink href="/play" size="lg">
               {t("home.startPlaying")}
             </ButtonLink>
-            <Button variant="secondary" size="lg">
+            <ButtonLink href="/browse" variant="secondary" size="lg">
               {t("home.browseAndCreate")}
-            </Button>
+            </ButtonLink>
           </div>
         </div>
 

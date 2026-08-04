@@ -33,6 +33,37 @@
       "empty": "No songs yet — add one to get started."
     }
   },
+  "browse": {
+    "title": "The library",
+    "hint": "Everything you can play, in one place.",
+    "count": "Showing: {{count}}",
+    "search": {
+      "bundles": "Search bundles",
+      "songs": "Search songs and artists",
+      "clear": "Clear the search",
+      "searching": "Searching…",
+      "empty": "Nothing matches \"{{query}}\"."
+    }
+  },
+  "preview": {
+    "back": "Back to the library",
+    "songTitle": "Song preview",
+    "bundleTitle": "Bundle preview",
+    "blank": "Missing word",
+    "blankCount": "Gaps: {{count}}",
+    "noLyrics": "This song has no lyrics stored yet.",
+    "showBlanks": {
+      "label": "Hide the missing words"
+    },
+    "empty": {
+      "title": "Nothing to read yet",
+      "hint": "Pick a song from the list to see its lyrics."
+    },
+    "bundleEmpty": {
+      "title": "This bundle is empty",
+      "hint": "There are no songs in it to preview."
+    }
+  },
   "setup": {
     "back": "Back",
     "add": "Add",

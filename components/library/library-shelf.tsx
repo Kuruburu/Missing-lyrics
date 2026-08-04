@@ -21,6 +21,7 @@ export function LibraryShelf({ library }: { library: Library }) {
           {items.map((item) => (
             <LibraryCard
               key={item.id}
+              className="w-36 shrink-0"
               title={item.title}
               meta={mode === "bundles" ? t("library.songCount", { count: item.songCount ?? 0 }) : (item.artist ?? "")}
               description={item.description}
