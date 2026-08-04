@@ -19,7 +19,7 @@ import {
 
 export async function startGameAction(input: StartGameInput): Promise<GameRound[]> {
   const songIds = input.mode === "bundle" ? await bundleSongIds(input.bundleId) : input.songIds;
-  return buildRounds(songIds);
+  return buildRounds(songIds, { fullSong: input.fullSong });
 }
 
 export async function checkRoundAction(songId: string, guesses: Record<string, string>): Promise<RoundResult> {

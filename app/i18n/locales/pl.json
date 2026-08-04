@@ -45,6 +45,41 @@
       "empty": "Nic nie pasuje do \"{{query}}\"."
     }
   },
+  "create": {
+    "action": "Stwórz utwór",
+    "title": "Stwórz utwór",
+    "hint": "Znajdź utwór na Genius, a potem wybierz słowa do ukrycia.",
+    "save": "Zapisz utwór",
+    "saving": "Zapisuję…",
+    "clearBlanks": "Wyczyść luki",
+    "changeSong": "Wybierz inny utwór",
+    "search": {
+      "title": "Znajdź utwór",
+      "hint": "Szuka na Genius, nie w Twojej bibliotece.",
+      "placeholder": "Szukaj utworu na Genius",
+      "clear": "Wyczyść wyszukiwanie",
+      "choose": "Wybierz",
+      "loading": "Wczytuję…",
+      "searching": "Szukam na Genius…",
+      "prompt": "Wpisz tytuł albo wykonawcę, żeby zacząć.",
+      "empty": "Genius nie ma nic dla \"{{query}}\"."
+    },
+    "marking": {
+      "label": "Wybierz luki",
+      "hint": "Kliknij słowo, żeby je usunąć. Kliknij ponownie, żeby je przywrócić.",
+      "count": "Luki: {{count}}"
+    },
+    "preview": {
+      "hint": "Tak zobaczy ten utwór grający."
+    },
+    "errors": {
+      "search-failed": "Nie udało się połączyć z Genius. Spróbuj za chwilę.",
+      "lyrics-unavailable": "Na tej stronie Genius nie ma tekstu do pobrania.",
+      "unauthenticated": "Najpierw się zaloguj — utwór zapisuje się na koncie autora.",
+      "no-blanks": "Usuń przynajmniej jedno słowo przed zapisem.",
+      "save-failed": "Zapis się nie powiódł. Spróbuj za chwilę."
+    }
+  },
   "preview": {
     "back": "Wróć do biblioteki",
     "songTitle": "Podgląd utworu",
@@ -90,6 +125,10 @@
     },
     "options": {
       "title": "Podczas gry",
+      "fullSong": {
+        "label": "Zagraj cały utwór",
+        "hint": "Wszystkie luki w utworze, a nie tylko jedna jego część."
+      },
       "showCover": {
         "label": "Pokaż okładkę",
         "hint": "Okładka albumu widoczna obok tekstu."

@@ -26,9 +26,12 @@ export default async function Browse() {
             <p className="text-description">{t("browse.hint")}</p>
           </div>
 
-          <ButtonLink href="/" variant="secondary">
-            {t("setup.back")}
-          </ButtonLink>
+          <div className="flex flex-wrap items-center gap-3">
+            <ButtonLink href="/create">{t("create.action")}</ButtonLink>
+            <ButtonLink href="/" variant="secondary">
+              {t("setup.back")}
+            </ButtonLink>
+          </div>
         </div>
 
         <BrowseControls />

@@ -1,5 +1,6 @@
 import "dotenv/config";
 import { pathToFileURL } from "node:url";
+import { cleanScrapedLyrics } from "../lib/lyrics";
 import prisma from "../lib/prisma";
 import { buildSearchText } from "../lib/search";
 import { RAW_SONGS, type RawGeniusSong } from "./seed-data";
@@ -32,19 +33,6 @@ interface ParsedBlank {
   index: number;
   answer: string;
   section: string | null;
-}
-
-/**
- * Removes the page furniture genius-lyrics-api scrapes along with the lyrics:
- * a leading "<n> Contributors<Title> Lyrics" run-on, Genius's "You might also
- * like" interstitial, and the trailing "<n>Embed" counter.
- */
-function stripScrapeArtifacts(lyrics: string): string {
-  return lyrics
-    .replace(new RegExp(`^\\d+\\s*Contributors?.*?\\bLyrics`), "")
-    .replace(/You might also like/g, "")
-    .replace(/\d*Embed\s*$/, "")
-    .trim();
 }
 
 /** "ZEMSTA by Rusina (Ft. Bary & vkie)" -> title + artist. */
@@ -179,11 +167,7 @@ function blankOutLyrics(lyrics: string, geniusId: number): { lyrics: string; bla
 
 /** Exported so the transform can be inspected without touching the database. */
 export function prepareSong(raw: RawGeniusSong) {
-  const cleaned = stripScrapeArtifacts(raw.lyrics)
-    // Polish Genius pages open with a `[Tekst piosenki "X"]` banner that isn't
-    // a real section.
-    .replace(/^\[Tekst piosenki[^\]]*\]\n*/i, "")
-    .trim();
+  const cleaned = cleanScrapedLyrics(raw.lyrics);
   const { title, artist } = splitTitle(raw.title);
   const { lyrics, blanks } = blankOutLyrics(cleaned, raw.id);
   return { title, artist, lyrics, blanks };

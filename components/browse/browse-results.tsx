@@ -8,9 +8,6 @@ import type { Library, LibraryItem } from "@/lib/library";
 import { useBrowseMode, useBrowseQuery } from "@/lib/stores/browse";
 import { useGameSetupActions } from "@/lib/stores/game-setup";
 
-/** Matches the grid below, so Next only fetches the cover art it needs. */
-const CARD_SIZES = "(min-width: 1280px) 16vw, (min-width: 768px) 25vw, (min-width: 640px) 33vw, 45vw";
-
 export function BrowseResults({ library }: { library: Library }) {
   const { t } = useT();
   const router = useRouter();
@@ -55,19 +52,22 @@ export function BrowseResults({ library }: { library: Library }) {
         // Dimmed rather than emptied while a query is in flight: results
         // swapping to a spinner and back makes the grid flicker on every
         // keystroke.
+        // Cards keep the shelf's fixed width and wrap, rather than stretching
+        // to fill a grid column — a card as wide as a sixth of the screen
+        // turns its cover art into a poster and pushes Play out of sight.
         <div
-          className={`grid min-h-0 flex-1 grid-cols-2 content-start gap-3 overflow-y-auto pt-1 pr-1 pb-1 transition-opacity duration-150 sm:grid-cols-3 md:grid-cols-4 xl:grid-cols-6 ${
+          className={`flex min-h-0 flex-1 flex-wrap content-start gap-3 overflow-y-auto pt-1 pr-1 pb-1 transition-opacity duration-150 ${
             isSearching ? "opacity-50" : ""
           }`}
         >
           {items.map((item) => (
             <LibraryCard
               key={item.id}
+              className="w-36 shrink-0"
               title={item.title}
               meta={mode === "bundles" ? t("library.songCount", { count: item.songCount ?? 0 }) : (item.artist ?? "")}
               description={item.description}
               imageUrl={item.imageUrl}
-              imageSizes={CARD_SIZES}
               previewHref={mode === "bundles" ? `/bundles/${item.id}` : `/songs/${item.id}`}
               playLabel={t("library.play")}
               onPlay={() => play(item)}

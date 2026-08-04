@@ -12,9 +12,11 @@ export interface SetupItem {
   imageUrl: string | null;
 }
 
-// What the player is shown alongside the lyrics. Every one of these is a hint,
-// so turning them off is what makes a round harder.
+// How a round is played. The three `show*` flags are hints shown alongside the
+// lyrics, so turning them off is what makes a round harder; `fullSong` changes
+// how much of the song a round covers in the first place.
 export interface GameOptions {
+  fullSong: boolean;
   showCover: boolean;
   showTitle: boolean;
   showArtist: boolean;
@@ -22,9 +24,16 @@ export interface GameOptions {
 
 export type GameOptionKey = keyof GameOptions;
 
-export const GAME_OPTION_KEYS = ["showCover", "showTitle", "showArtist"] as const satisfies readonly GameOptionKey[];
+export const GAME_OPTION_KEYS = [
+  "fullSong",
+  "showCover",
+  "showTitle",
+  "showArtist",
+] as const satisfies readonly GameOptionKey[];
 
 const DEFAULT_OPTIONS: GameOptions = {
+  // Off by default: one part is a couple of minutes, a whole song is a sitting.
+  fullSong: false,
   showCover: true,
   showTitle: true,
   showArtist: true,

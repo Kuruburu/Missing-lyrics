@@ -25,6 +25,7 @@ import {
   useGameSetupActions,
   useGameSetupBundle,
   useGameSetupMode,
+  useGameSetupOptions,
   useGameSetupSongs,
   type SetupMode,
 } from "@/lib/stores/game-setup";
@@ -40,6 +41,9 @@ export function SetupList() {
   const { setMode, removeSong, clearBundle, moveSong } = useGameSetupActions();
   const songs = useGameSetupSongs();
   const bundle = useGameSetupBundle();
+  // Only `fullSong` is needed here — the rest are read on the game screen,
+  // since they change what is shown rather than what is built.
+  const options = useGameSetupOptions();
 
   const router = useRouter();
   const { start } = useGameActions();
@@ -81,8 +85,8 @@ export function SetupList() {
       // answers, which is why the client never sees them until it checks.
       const rounds = await startGameAction(
         mode === "bundle" && bundle
-          ? { mode: "bundle", bundleId: bundle.id }
-          : { mode: "songs", songIds: songs.map((song) => song.id) }
+          ? { mode: "bundle", bundleId: bundle.id, fullSong: options.fullSong }
+          : { mode: "songs", songIds: songs.map((song) => song.id), fullSong: options.fullSong }
       );
 
       if (rounds.length === 0) return;

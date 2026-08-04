@@ -1,3 +1,4 @@
+import { matchSectionLabel } from "@/lib/lyrics";
 import prisma from "@/lib/prisma";
 import { normalizeForSearch } from "@/lib/search";
 
@@ -10,9 +11,6 @@ import { normalizeForSearch } from "@/lib/search";
  * positions but not what goes in them, so they cannot be read out of the page
  * source.
  */
-
-/** "[Refren: Rusina]" — matches how prisma/seed.ts labels sections. */
-const SECTION_RE = /^\[([^\]]+)\]$/;
 
 /** The {{n}} markers the seeder leaves where a word was removed. */
 const PLACEHOLDER_RE = /\{\{(\d+)\}\}/g;
@@ -30,8 +28,15 @@ export interface GameRound {
   blankIndexes: number[];
 }
 
+/** How much of each song a round covers. */
+export interface RoundOptions {
+  /** True plays the song end to end instead of one of its parts. */
+  fullSong?: boolean;
+}
+
 /** Where a game's songs come from — a hand-picked set, or a bundle. */
-export type StartGameInput = { mode: "songs"; songIds: string[] } | { mode: "bundle"; bundleId: string };
+export type StartGameInput = ({ mode: "songs"; songIds: string[] } | { mode: "bundle"; bundleId: string }) &
+  RoundOptions;
 
 export interface BlankResult {
   index: number;
@@ -59,11 +64,10 @@ export function splitIntoParts(lyrics: string): { section: string | null; text: 
   };
 
   for (const line of lyrics.split("\n")) {
-    const header = line.trim().match(SECTION_RE);
-    if (header) {
+    const section = matchSectionLabel(line);
+    if (section !== null) {
       flush();
-      // "[Refren: Rusina]" -> "Refren", matching Blank.section.
-      current = { section: header[1].split(":")[0].trim(), lines: [] };
+      current = { section, lines: [] };
       continue;
     }
     current.lines.push(line);
@@ -75,6 +79,13 @@ export function splitIntoParts(lyrics: string): { section: string | null; text: 
 
 function placeholderIndexes(text: string): number[] {
   return [...text.matchAll(PLACEHOLDER_RE)].map((match) => Number(match[1]));
+}
+
+/** One part at random out of those with at least one blank in them. */
+function pickPlayablePart(parts: { section: string | null; text: string }[]) {
+  const playable = parts.filter((part) => placeholderIndexes(part.text).length > 0);
+  if (playable.length === 0) return null;
+  return playable[Math.floor(Math.random() * playable.length)];
 }
 
 function shuffle<T>(items: T[]): T[] {
@@ -90,8 +101,12 @@ function shuffle<T>(items: T[]): T[] {
  * Shuffles the songs, then picks one playable part from each — a part being
  * playable when it has at least one blank in it. A song whose lyrics have no
  * blanks at all is dropped rather than played as an empty round.
+ *
+ * With `fullSong`, a round is the whole song instead: every gap it has, in one
+ * sitting, with its `[Section]` headers left in the text so the parts stay
+ * told apart on screen.
  */
-export async function buildRounds(songIds: string[]): Promise<GameRound[]> {
+export async function buildRounds(songIds: string[], { fullSong = false }: RoundOptions = {}): Promise<GameRound[]> {
   if (songIds.length === 0) return [];
 
   const songs = await prisma.song.findMany({
@@ -102,10 +117,11 @@ export async function buildRounds(songIds: string[]): Promise<GameRound[]> {
   const rounds: GameRound[] = [];
 
   for (const song of shuffle(songs)) {
-    const playable = splitIntoParts(song.lyrics).filter((part) => placeholderIndexes(part.text).length > 0);
-    if (playable.length === 0) continue;
+    const whole = song.lyrics.trim();
 
-    const part = playable[Math.floor(Math.random() * playable.length)];
+    // Same rule either way: no blanks, no round.
+    const part = fullSong ? { section: null, text: whole } : pickPlayablePart(splitIntoParts(song.lyrics));
+    if (!part || placeholderIndexes(part.text).length === 0) continue;
 
     rounds.push({
       songId: song.id,

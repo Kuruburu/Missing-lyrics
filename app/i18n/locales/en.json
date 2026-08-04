@@ -45,6 +45,41 @@
       "empty": "Nothing matches \"{{query}}\"."
     }
   },
+  "create": {
+    "action": "Create a song",
+    "title": "Create a song",
+    "hint": "Find a track on Genius, then choose the words to hide.",
+    "save": "Save the song",
+    "saving": "Saving…",
+    "clearBlanks": "Clear the gaps",
+    "changeSong": "Pick another song",
+    "search": {
+      "title": "Find the song",
+      "hint": "Searches Genius, not your library.",
+      "placeholder": "Search Genius for a song",
+      "clear": "Clear the search",
+      "choose": "Use this",
+      "loading": "Loading…",
+      "searching": "Searching Genius…",
+      "prompt": "Type a title or an artist to begin.",
+      "empty": "Genius has nothing for \"{{query}}\"."
+    },
+    "marking": {
+      "label": "Pick the gaps",
+      "hint": "Click a word to take it out. Click it again to put it back.",
+      "count": "Gaps: {{count}}"
+    },
+    "preview": {
+      "hint": "This is how a player will meet the song."
+    },
+    "errors": {
+      "search-failed": "Could not reach Genius. Try again in a moment.",
+      "lyrics-unavailable": "There are no lyrics to pull from that Genius page.",
+      "unauthenticated": "Sign in first — a song is saved under its author.",
+      "no-blanks": "Take at least one word out before saving.",
+      "save-failed": "Saving failed. Try again in a moment."
+    }
+  },
   "preview": {
     "back": "Back to the library",
     "songTitle": "Song preview",
@@ -90,6 +125,10 @@
     },
     "options": {
       "title": "While you play",
+      "fullSong": {
+        "label": "Play the whole song",
+        "hint": "Every gap in the track, instead of one part of it."
+      },
       "showCover": {
         "label": "Show the cover",
         "hint": "The album art sits next to the lyrics."

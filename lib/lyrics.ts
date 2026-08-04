@@ -10,6 +10,31 @@
 /** "[Refren: Rusina]" — matches how prisma/seed.ts labels sections. */
 const SECTION_RE = /^\[([^\]]+)\]$/;
 
+/**
+ * A line's section label, or null when it is not a header.
+ * "[Refren: Rusina]" -> "Refren", matching Blank.section.
+ */
+export function matchSectionLabel(line: string): string | null {
+  const header = line.trim().match(SECTION_RE);
+  return header ? header[1].split(":")[0].trim() : null;
+}
+
+/**
+ * Removes the page furniture that comes along with scraped lyrics: the leading
+ * "<n> Contributors<Title> Lyrics" run-on, the Polish `[Tekst piosenki "X"]`
+ * banner (which is not a real section), Genius's "You might also like"
+ * interstitial, and the trailing "<n>Embed" counter.
+ */
+export function cleanScrapedLyrics(lyrics: string): string {
+  return lyrics
+    .replace(new RegExp(`^\\d+\\s*Contributors?.*?\\bLyrics`), "")
+    .replace(/You might also like/g, "")
+    .replace(/\d*Embed\s*$/, "")
+    .trim()
+    .replace(/^\[Tekst piosenki[^\]]*\]\n*/i, "")
+    .trim();
+}
+
 /** Splits a line into text and {{n}} markers, keeping both. */
 const TOKEN_RE = /(\{\{\d+\}\})/;
 const INDEX_RE = /^\{\{(\d+)\}\}$/;
@@ -31,9 +56,8 @@ export type LyricsLine =
  */
 export function parseLyrics(lyrics: string, answers: Record<number, string>): LyricsLine[] {
   return lyrics.split("\n").map((line) => {
-    const header = line.trim().match(SECTION_RE);
-    // "[Refren: Rusina]" -> "Refren", matching Blank.section.
-    if (header) return { kind: "section", label: header[1].split(":")[0].trim() };
+    const label = matchSectionLabel(line);
+    if (label !== null) return { kind: "section", label };
 
     if (!line.trim()) return { kind: "break" };
 

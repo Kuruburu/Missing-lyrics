@@ -1,6 +1,7 @@
 "use client";
 
 import type { BlankResult } from "@/lib/game";
+import { matchSectionLabel } from "@/lib/lyrics";
 
 /**
  * The part being guessed: its lines, with every {{n}} rendered as a gap.
@@ -30,6 +31,17 @@ export function LyricsGaps({ text, guesses, onGuess, results, answerLabel }: Lyr
       {text.split("\n").map((line, lineIndex) => {
         // Blank lines separate stanzas — keep them as breathing room.
         if (!line.trim()) return <span key={lineIndex} className="h-4" />;
+
+        // A part played on its own has had its header stripped by
+        // `splitIntoParts`; a whole song still carries them.
+        const section = matchSectionLabel(line);
+        if (section !== null) {
+          return (
+            <p key={lineIndex} className="text-label mt-3 first:mt-0">
+              {section}
+            </p>
+          );
+        }
 
         return (
           <p key={lineIndex} className="text-lyrics">
