@@ -91,7 +91,8 @@
         "title": "Nie wybrano zestawu",
         "hint": "Wybierz jeden z lewej, a pojawi się tutaj."
       }
-    }
+    },
+    "starting": "Zaczynam…"
   },
   "board": {
     "switchLabel": "Wybierz temat",
@@ -116,5 +117,26 @@
     "label": "Język",
     "en": "angielski",
     "pl": "polski"
+  },
+  "game": {
+    "progress": "Utwór {{current}} z {{total}}",
+    "roundScore": "{{score}} / {{total}}",
+    "check": "Sprawdź odpowiedzi",
+    "checking": "Sprawdzam…",
+    "nextSong": "Następny utwór",
+    "seeResults": "Zobacz wyniki",
+    "correctAnswer": "Słowo, które tam było",
+    "noRounds": {
+      "title": "Nie ma rozpoczętej gry",
+      "hint": "Grę trzeba najpierw ustawić — wybierz utwory i ruszaj.",
+      "action": "Ustaw grę"
+    },
+    "summary": {
+      "title": "To wszystko",
+      "score": "{{score}} / {{total}}",
+      "scoreHint": "Jeden punkt za każdą poprawnie uzupełnioną lukę.",
+      "playAgain": "Zagraj jeszcze raz",
+      "home": "Wróć na stronę główną"
+    }
   }
 }

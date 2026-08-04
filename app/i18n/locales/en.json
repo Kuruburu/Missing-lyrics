@@ -91,7 +91,8 @@
         "title": "No bundle chosen",
         "hint": "Pick one from the left to see it here."
       }
-    }
+    },
+    "starting": "Starting…"
   },
   "board": {
     "switchLabel": "Choose a topic",
@@ -116,5 +117,26 @@
     "label": "Language",
     "en": "English",
     "pl": "Polish"
+  },
+  "game": {
+    "progress": "Song {{current}} of {{total}}",
+    "roundScore": "{{score}} / {{total}}",
+    "check": "Check my answers",
+    "checking": "Checking…",
+    "nextSong": "Next song",
+    "seeResults": "See results",
+    "correctAnswer": "The word that was there",
+    "noRounds": {
+      "title": "No game in progress",
+      "hint": "Games are set up before they start — pick some songs and go from there.",
+      "action": "Set up a game"
+    },
+    "summary": {
+      "title": "That's the lot",
+      "score": "{{score}} / {{total}}",
+      "scoreHint": "One point per gap filled in correctly.",
+      "playAgain": "Play again",
+      "home": "Back home"
+    }
   }
 }

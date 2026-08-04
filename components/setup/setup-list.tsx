@@ -1,7 +1,8 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useTransition } from "react";
 import { createPortal } from "react-dom";
+import { useRouter } from "next/navigation";
 import { useT } from "next-i18next/client";
 import {
   DndContext,
@@ -27,6 +28,8 @@ import {
   useGameSetupSongs,
   type SetupMode,
 } from "@/lib/stores/game-setup";
+import { startGameAction } from "@/lib/actions/game";
+import { useGameActions } from "@/lib/stores/game";
 import { DROP_ANIMATION } from "@/constants/transitions";
 import { SortableSetupRow, SetupRow, RowIconButton } from "./setup-row";
 
@@ -37,6 +40,10 @@ export function SetupList() {
   const { setMode, removeSong, clearBundle, moveSong } = useGameSetupActions();
   const songs = useGameSetupSongs();
   const bundle = useGameSetupBundle();
+
+  const router = useRouter();
+  const { start } = useGameActions();
+  const [isStarting, startGame] = useTransition();
 
   const [activeId, setActiveId] = useState<string | null>(null);
   const activeSong = songs.find((song) => song.id === activeId) ?? null;
@@ -67,6 +74,23 @@ export function SetupList() {
   }
 
   const isReady = mode === "songs" ? songs.length > 0 : bundle !== null;
+
+  function handleStart() {
+    startGame(async () => {
+      // The rounds are built on the server: it picks the parts and keeps the
+      // answers, which is why the client never sees them until it checks.
+      const rounds = await startGameAction(
+        mode === "bundle" && bundle
+          ? { mode: "bundle", bundleId: bundle.id }
+          : { mode: "songs", songIds: songs.map((song) => song.id) }
+      );
+
+      if (rounds.length === 0) return;
+
+      start(rounds);
+      router.push("/game");
+    });
+  }
 
   return (
     <section className="surface-panel flex min-h-0 flex-col gap-4 p-4 sm:p-5 lg:h-full">
@@ -155,8 +179,8 @@ export function SetupList() {
         )}
       </div>
 
-      <Button size="lg" disabled={!isReady} className="w-full">
-        {t("setup.start")}
+      <Button size="lg" disabled={!isReady || isStarting} className="w-full" onClick={handleStart}>
+        {isStarting ? t("setup.starting") : t("setup.start")}
       </Button>
     </section>
   );
