@@ -1,6 +1,7 @@
 {
   "app": {
-    "title": "Missing Lyrics"
+    "title": "Missing Lyrics",
+    "loading": "Loading…"
   },
   "auth": {
     "signIn": "Sign in",
@@ -14,9 +15,9 @@
   },
   "about": {
     "title": "What is this?",
-    "lead": "Missing Lyrics is a guessing game about the songs you already know by heart.",
-    "body": "We take a track, punch holes in its lyrics and hand you what is left. Your job is to fill the gaps back in — line by line, word by word — before the song runs out. The closer you get, the more points you keep.",
-    "closing": "Play through a ready-made bundle, or cut up a favourite song yourself and see how your friends do with it."
+    "lead": "Missing Lyrics is a guessing game in which you fill out the blanks with the (hopefully) correct lyrics.",
+    "body": "You can choose a song or a bundle that other users have made and test your knowledge of the songs.",
+    "closing": "If you want to, you can play around and create your own bundle or song with missing lyrics. "
   },
   "library": {
     "play": "Play",
@@ -179,7 +180,7 @@
       "title": "Make your own",
       "intro": "Turn any song into a round in a couple of minutes.",
       "step1": "Search for a song and pull in its lyrics.",
-      "step2": "Pick the words to hide — the tricky ones make the best rounds.",
+      "step2": "Pick the words to hide.",
       "step3": "Group up to ten songs into a bundle and publish it."
     }
   },

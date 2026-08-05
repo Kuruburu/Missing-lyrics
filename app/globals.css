@@ -205,3 +205,32 @@
   scrollbar-width: thin;
   scrollbar-color: var(--color-ink-muted) rgb(17 41 28 / 0.08);
 }
+
+/* ---------------------------------------------------------------------------
+   Spinner
+   A ring with one quarter inked in, rotating — the loading state, sized at the
+   call site (`size-12`, `size-6`, …). Own keyframes rather than Tailwind's
+   `animate-spin`, because that utility's `@keyframes` are only emitted when the
+   utility itself appears in the markup, and here it does not.
+   ------------------------------------------------------------------------ */
+
+@keyframes spinner-rotate {
+  to {
+    transform: rotate(1turn);
+  }
+}
+
+@utility spinner {
+  border-radius: 9999px;
+  border: 0.22em solid rgb(17 41 28 / 0.18);
+  border-top-color: var(--color-ink);
+  animation: spinner-rotate 0.8s linear infinite;
+}
+
+/* Reduced motion slows the ring rather than freezing it: a still spinner says
+   "stuck" instead of "loading". Unlayered, so it wins over the utility above. */
+@media (prefers-reduced-motion: reduce) {
+  .spinner {
+    animation-duration: 2.4s;
+  }
+}

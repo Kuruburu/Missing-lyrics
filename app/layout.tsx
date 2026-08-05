@@ -49,11 +49,8 @@ export default async function RootLayout({ children }: Readonly<{ children: Reac
       fallbackLng={i18nConfig.fallbackLng}
       defaultNS={i18nConfig.defaultNS}
     >
-      <html
-        lang={lng}
-        className={`${fredoka.variable} ${nunito.variable} ${inter.variable} ${geistMono.variable} h-full antialiased`}
-      >
-        <body className="min-h-full flex flex-col bg-linear-to-tr from-primary to-secondary font-sans text-ink">
+      <html lang={lng} className={`${fredoka.variable} ${nunito.variable} ${inter.variable} ${geistMono.variable}`}>
+        <body className="flex min-h-screen flex-col bg-linear-to-tr from-primary to-secondary font-sans text-ink">
           {children}
         </body>
 

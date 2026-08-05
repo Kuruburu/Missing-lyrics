@@ -18,14 +18,20 @@ import { getLibrary } from "@/lib/library";
  */
 export default async function Home() {
   const { t } = await getT();
-  const library = await getLibrary();
+
+  // Deliberately not awaited: handing the promise to the shelf lets the rest of
+  // the screen render now and the card strip stream in behind it. Safe to pass
+  // unhandled because `getLibrary` catches its own errors and resolves to empty
+  // shelves rather than rejecting.
+  const libraryPromise = getLibrary();
 
   return (
     <Screen>
       <div className="grid items-stretch gap-4 sm:gap-5 lg:min-h-0 lg:flex-1 lg:grid-cols-[minmax(0,1.35fr)_minmax(0,1fr)]">
-        {/* Left column */}
-        <div className="flex min-h-0 flex-col gap-4 sm:gap-5">
-          <LibraryShelf library={library} />
+        {/* Left column. `min-w-0` is what stops the shelf's card strip from
+            forcing the column to its full scroll width — see AGENTS.md. */}
+        <div className="flex min-h-0 min-w-0 flex-col gap-4 sm:gap-5">
+          <LibraryShelf libraryPromise={libraryPromise} />
 
           <section className="surface-panel min-h-0 flex-1 overflow-y-auto p-5">
             <h2 className="text-subtitle mb-2">{t("about.title")}</h2>
@@ -45,7 +51,7 @@ export default async function Home() {
         </div>
 
         {/* Right column */}
-        <div className="flex min-h-0 flex-col gap-4 sm:gap-5">
+        <div className="flex min-h-0 min-w-0 flex-col gap-4 sm:gap-5">
           <div className="flex justify-end">
             <UserMenu />
           </div>

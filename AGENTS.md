@@ -104,6 +104,44 @@ query word, so it is a sequential scan — fine at this size, but the upgrade pa
 is a `pg_trgm` GIN index on `search_text` (a plain btree index cannot serve a
 leading-wildcard LIKE).
 
+## Streaming
+
+**No page waits on the database before it renders.** A page's chrome — heading,
+back button, search field, toggles — is sent immediately and only the region
+that actually needs a row streams in behind it. Two ways to draw that line,
+depending on who owns the boundary:
+
+- **The waiting region is a Server Component.** Move the `await` into a small
+  child component and wrap that child in `<Suspense>`. It has to be its own
+  component: awaiting in the page body blocks the whole page from returning, and
+  a boundary around a child that never suspends streams nothing. See
+  `app/browse/page.tsx`, `app/songs/[id]/page.tsx`, `app/bundles/[id]/page.tsx`
+  — note that `params` is awaited inside the child too, for the same reason.
+- **The waiting region is inside a Client Component** (because sibling state —
+  a mode toggle, a search box — has to stay live while it loads). Call the
+  loader **without awaiting** and pass the promise down as a prop; the client
+  unwraps it with `use()` and puts its own `<Suspense>` around just that part.
+  See `app/page.tsx` → `components/library/library-shelf.tsx` and
+  `app/play/page.tsx` → `components/setup/setup-picker.tsx`.
+
+Passing an unawaited promise across the boundary is only safe because
+`getLibrary()` catches its own errors and resolves to empty shelves; a loader
+that can reject would be an unhandled rejection.
+
+Fallbacks use `<PanelFallback>` (`components/panel-fallback.tsx`), which draws
+the panel's own box so the arriving content swaps the panel's _contents_ instead
+of resizing the page. When the placeholder stands in for something taller than a
+panel, lay out one real, `invisible` copy of it and float the spinner over it
+rather than hard-coding a height — `ShelfFallback` in `library-shelf.tsx` is the
+worked example. Two spinners on one screen read as two separate waits, so a
+placeholder beside one that already spins gets no label.
+
+`app/loading.tsx` is the backstop for the gap before a page's own shell exists.
+Because it wraps every segment in a boundary, the response has already begun
+streaming by the time a page runs, so `notFound()` renders the 404 UI under a
+**200** status — true of these routes before and after any of this, and only
+worth revisiting if a preview URL ever needs to be indexable.
+
 ## Client state
 
 Cross-component client state goes in a zustand store under `lib/stores/`, one per
@@ -189,3 +227,6 @@ either sessions or language detection.
 3. Add a `language.<code>` label to every locale file (the switcher renders it).
 
 Nothing else — `supportedLngs`, the switcher, and the proxy all read the enum.
+
+Stop adding random comments to the project.
+only use comments for like architectual reasons or harder concepts to grasp, no need to explain everything in code with comments

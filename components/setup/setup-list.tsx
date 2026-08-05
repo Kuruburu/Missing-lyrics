@@ -97,7 +97,7 @@ export function SetupList() {
   }
 
   return (
-    <section className="surface-panel flex min-h-0 flex-col gap-4 p-4 sm:p-5 lg:h-full">
+    <section className="surface-panel flex min-h-0 min-w-0 flex-col gap-4 p-4 sm:p-5 lg:h-full">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <h2 className="text-subtitle">{t("setup.list.title")}</h2>
         {mode === "songs" ? (

@@ -1,6 +1,7 @@
 {
   "app": {
-    "title": "Brakujące teksty"
+    "title": "Brakujące teksty",
+    "loading": "Ładowanie…"
   },
   "auth": {
     "signIn": "Zaloguj się",
