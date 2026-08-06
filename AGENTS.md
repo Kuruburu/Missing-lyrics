@@ -5,7 +5,7 @@ Next.js 16 (App Router, Turbopack) + Auth.js v5 + Prisma v7 + Tailwind v4.
 ## Typography
 
 Every piece of text gets **exactly one** typography utility from `app/globals.css` and
-nothing else. These seven classes are the complete set:
+nothing else. These eight classes are the complete set:
 
 | Class               | Use for                                             |
 | ------------------- | --------------------------------------------------- |
@@ -16,6 +16,7 @@ nothing else. These seven classes are the complete set:
 | `text-lyrics`       | Lyrics and anything read at length (large, legible) |
 | `text-default`      | Regular body copy                                   |
 | `text-description`  | Secondary / helper copy (smaller, dimmer)           |
+| `text-error`        | Form field errors and failed submits (red)          |
 
 Each one already sets font family, size, weight, line-height, letter-spacing **and
 color**. Do not restate any of that at the call site.
@@ -42,7 +43,7 @@ Layout utilities are fine and expected alongside them: `text-center`, `mb-4`, `p
 <p className="text-sm text-gray-300">…</p>
 ```
 
-If a design needs a look none of the seven cover, add a **new** `@utility` to
+If a design needs a look none of the eight cover, add a **new** `@utility` to
 `app/globals.css` (with family + size + weight + leading + color) and document it in the
 table above — do not compose it inline in a component.
 
@@ -103,6 +104,44 @@ Components as the `searchLibraryAction` server action. Matching is `contains` pe
 query word, so it is a sequential scan — fine at this size, but the upgrade path
 is a `pg_trgm` GIN index on `search_text` (a plain btree index cannot serve a
 leading-wildcard LIKE).
+
+## Accounts
+
+Three ways in, all through Auth.js v5: Google, GitHub, and email/password. The
+session is a **JWT** (`lib/auth.ts`) — that is what makes the Credentials
+provider possible at all, since Auth.js does not support credentials with
+database sessions. The Prisma adapter still holds users and accounts because
+`Song.createdById` is a foreign key to `users.id`.
+
+| File                     | Holds                                                     |
+| ------------------------ | --------------------------------------------------------- |
+| `lib/passwords.ts`       | scrypt hash + verify. The only place the format is parsed |
+| `lib/accounts.ts`        | `signUp` / `verifyCredentials` — the domain logic         |
+| `lib/validation/auth.ts` | The Yup schemas, shared by the form and the server        |
+| `lib/actions/auth.ts`    | The server actions the form calls                         |
+| `components/auth/`       | The Formik form                                           |
+
+Rules that are easy to break:
+
+- **`User.passwordHash` never leaves `lib/`.** `verifyCredentials` selects it
+  and returns a user object without it; nothing else should `select` it at all.
+- **Yup messages are i18n keys, not text** (`"login.errors.emailInvalid"`).
+  Yup has no access to `t`, so whoever renders the error calls
+  `t(error, { min: MIN_PASSWORD_LENGTH })`. A new message needs the key added to
+  `login.errors` in **both** locale files.
+- **`signIn()` throws on success.** It throws the redirect that navigates away,
+  so code after it is the failure path — and a `catch` around it must re-throw
+  anything that is not an `AuthError`, or the user ends up signed in on a page
+  that never moves.
+- **Signup refuses an email that already exists**, including one belonging to a
+  Google/GitHub user with no password. Letting it set one would hand over that
+  account to anyone who knows the address.
+- **`?next=` goes through `safeRedirect`** (`lib/safe-redirect.ts`) before it
+  reaches `signIn`. Note it is applied in `proxy.ts` too, not just the page.
+
+Turning a signed-in visitor away from `/login` happens in `proxy.ts` rather than
+the page, because `app/loading.tsx` means a Server Component's `redirect()` can
+only manage a `<meta refresh>` by then — see the note there.
 
 ## Streaming
 

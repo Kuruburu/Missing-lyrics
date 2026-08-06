@@ -9,6 +9,40 @@
     "signOut": "Sign Out",
     "signedInAs": "Signed in as:"
   },
+  "login": {
+    "title": "Welcome back",
+    "hint": "Sign in to save the songs and bundles you make.",
+    "or": "or",
+    "switchLabel": "Sign in or sign up",
+    "submitting": "Just a moment…",
+    "signIn": {
+      "tab": "Sign in",
+      "action": "Sign in"
+    },
+    "signUp": {
+      "tab": "Sign up",
+      "action": "Create account"
+    },
+    "fields": {
+      "name": "Display name",
+      "email": "Email",
+      "password": "Password",
+      "confirmPassword": "Repeat password"
+    },
+    "errors": {
+      "nameRequired": "Pick a name other players will see.",
+      "nameTooLong": "That name is a bit too long.",
+      "emailRequired": "Enter your email address.",
+      "emailInvalid": "That does not look like an email address.",
+      "emailTaken": "There is already an account with this email.",
+      "passwordRequired": "Enter your password.",
+      "passwordTooShort": "Use at least {{min}} characters.",
+      "confirmRequired": "Repeat the password to confirm it.",
+      "passwordMismatch": "The two passwords do not match.",
+      "invalidCredentials": "Wrong email or password.",
+      "unknown": "Something went wrong. Please try again."
+    }
+  },
   "home": {
     "startPlaying": "Start playing",
     "browseAndCreate": "Browse & create"

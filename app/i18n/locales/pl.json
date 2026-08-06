@@ -9,6 +9,40 @@
     "signOut": "Wyloguj się",
     "signedInAs": "Zalogowano jako:"
   },
+  "login": {
+    "title": "Witaj ponownie",
+    "hint": "Zaloguj się, aby zapisywać tworzone utwory i zestawy.",
+    "or": "lub",
+    "switchLabel": "Zaloguj się lub załóż konto",
+    "submitting": "Chwileczkę…",
+    "signIn": {
+      "tab": "Logowanie",
+      "action": "Zaloguj się"
+    },
+    "signUp": {
+      "tab": "Rejestracja",
+      "action": "Załóż konto"
+    },
+    "fields": {
+      "name": "Nazwa gracza",
+      "email": "Adres e-mail",
+      "password": "Hasło",
+      "confirmPassword": "Powtórz hasło"
+    },
+    "errors": {
+      "nameRequired": "Wybierz nazwę, którą zobaczą inni gracze.",
+      "nameTooLong": "Ta nazwa jest odrobinę za długa.",
+      "emailRequired": "Podaj swój adres e-mail.",
+      "emailInvalid": "To nie wygląda na adres e-mail.",
+      "emailTaken": "Konto z tym adresem e-mail już istnieje.",
+      "passwordRequired": "Podaj hasło.",
+      "passwordTooShort": "Użyj co najmniej {{min}} znaków.",
+      "confirmRequired": "Powtórz hasło, aby je potwierdzić.",
+      "passwordMismatch": "Hasła nie są takie same.",
+      "invalidCredentials": "Błędny adres e-mail lub hasło.",
+      "unknown": "Coś poszło nie tak. Spróbuj ponownie."
+    }
+  },
   "home": {
     "startPlaying": "Zacznij grać",
     "browseAndCreate": "Przeglądaj i twórz"

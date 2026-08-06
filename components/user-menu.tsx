@@ -1,18 +1,15 @@
 import Image from "next/image";
 import { getT } from "@/app/i18n/server";
-import { Button } from "@/components/button";
-import { SignInMenu } from "@/components/sign-in-menu";
-import { auth, signIn, signOut } from "@/lib/auth";
-
-/** Providers offered in the sign-in menu — mirrors lib/auth.ts. */
-const PROVIDERS = [
-  { id: "google", label: "Google" },
-  { id: "github", label: "GitHub" },
-];
+import { Button, ButtonLink } from "@/components/button";
+import { auth, signOut } from "@/lib/auth";
 
 /**
- * Top-right corner of the screen: a sign-in menu when signed out, and the
- * current player's chip with a way out when signed in.
+ * Top-right corner of the screen: a way in when signed out, and the current
+ * player's chip with a way out when signed in.
+ *
+ * Signing in is a link to /login rather than a menu of providers, because there
+ * is now an email/password form to show as well — too much to hang off a
+ * dropdown, and a real page is linkable from anywhere that needs an account.
  */
 export async function UserMenu() {
   const { t } = await getT();
@@ -20,16 +17,7 @@ export async function UserMenu() {
   const user = session?.user;
 
   if (!user) {
-    return (
-      <SignInMenu
-        label={t("auth.signIn")}
-        providers={PROVIDERS}
-        onSelect={async (providerId: string) => {
-          "use server";
-          await signIn(providerId);
-        }}
-      />
-    );
+    return <ButtonLink href="/login">{t("auth.signIn")}</ButtonLink>;
   }
 
   const name = user.name ?? user.email ?? "";

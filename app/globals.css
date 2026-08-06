@@ -56,6 +56,7 @@
      <p className="text-lyrics">      large + very readable, genius.com-ish
      <p className="text-default">     regular body copy
      <p className="text-description"> smaller + dimmer secondary copy
+     <p className="text-error">       form errors, in the "wrong guess" red
    ------------------------------------------------------------------------ */
 
 @utility text-title {
@@ -123,6 +124,18 @@
   font-size: 1.25rem;
   line-height: 1.55;
   color: var(--color-ink-muted);
+}
+
+/* What went wrong — form field errors and failed submits. Sized with
+   text-description, but heavier and in the "wrong guess" red so it does not
+   read as one more line of helper copy. Colour alone never carries the
+   message: the field it belongs to is also marked aria-invalid. */
+@utility text-error {
+  font-family: var(--font-sans);
+  font-weight: 600;
+  font-size: 1.25rem;
+  line-height: 1.55;
+  color: var(--color-wrong);
 }
 
 /* ---------------------------------------------------------------------------

@@ -48,6 +48,11 @@ model User {
   emailVerified DateTime? @map("email_verified")
   image         String?
 
+  // Null for anyone who arrived through Google or GitHub — only accounts made
+  // with the email/password form have one. Format is written and read solely by
+  // lib/passwords.ts; nothing else should parse it.
+  passwordHash String? @map("password_hash")
+
   accounts Account[]
   sessions Session[]
 
